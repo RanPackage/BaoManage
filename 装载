@@ -1,0 +1,10 @@
+#!/bin/env ksh
+
+目录="$(dirname "$0")"
+[[ -e "$HOME/运行" ]] && echo "HOME存在运行目录" ; exit ;
+[[ -e "$HOME/软件" ]] && echo "HOME存在软件目录" ; exit ;
+
+mkdir --parents "$HOME/运行" "$HOME/软件"
+环境='export PATH=~/运行:$PATH'
+grep -qxF "${环境}" "$HOME/.profile" || echo "${环境}" >> "$HOME/.profile"
+cp --force 运行/* ~/运行
