@@ -1,0 +1,22 @@
+#!/bin/env ksh
+
+命令="$1"
+
+if [[ "${命令}" == "更新" ]]; then
+    git pull
+    exec ./更新
+fi
+
+if [[ "${命令}" == "部署" ]]; then
+    名称="$1"
+    rm --recursive --force .git
+    git clone --depth 1 https://github.com/RanPackage/${名称} .
+fi
+
+if [[ "${命令}" == "装载" ]]; then
+    名称="$1"
+fi
+
+if [[ "${命令}" == "卸载" ]]; then
+    名称="$1"
+fi

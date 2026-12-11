@@ -1,0 +1,18 @@
+#!/bin/env ksh
+
+项目名称=BaoManage
+组织名称=RanPackage
+
+cd "$(dirname "$0")"
+
+git init --quiet
+git add --all
+git commit --quiet --message "更新：脚本自动更新"
+
+仓库名称="${组织名称}/${项目名称}"
+gh repo create --public "${仓库名称}"
+传输链接="$(gh repo view "${项目名称}" --json sshUrl --jq .sshUrl)"
+
+git remote add 远程 "${传输链接}"
+git remote set-url 远程 "${传输链接}"
+git push --quiet --all 远程
