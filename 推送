@@ -11,7 +11,7 @@ git commit --quiet --message "更新：脚本自动更新"
 
 仓库名称="${组织名称}/${项目名称}"
 gh repo create --public "${仓库名称}"
-传输链接="$(gh repo view "${仓库名称}" --json sshUrl --jq .sshUrl)"
+传输链接="git@github.com:${仓库名称}.git"
 
 git remote add 远程 "${传输链接}"
 git remote set-url 远程 "${传输链接}"
