@@ -14,7 +14,12 @@ if [[ "${命令}" == "部署" ]]; then
 fi
 
 if [[ "${命令}" == "装载" ]]; then
-    名称="$1"
+    名称="$2"
+    cd "$HOME/软件"
+    git clone --depth 1 https://github.com/RanPackage/${名称}
+    cd "${名称}"
+    运行="$(sed -n 's/^Exec=//p' 信息)"
+    ln --symbolic --force --relative 运行 "$HOME/运行/${运行}"
 fi
 
 if [[ "${命令}" == "卸载" ]]; then
