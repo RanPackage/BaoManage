@@ -15,4 +15,4 @@ gh repo create --public "${仓库名称}"
 
 git remote add 远程 "${传输链接}"
 git remote set-url 远程 "${传输链接}"
-git push --quiet --all 远程
+git push --all 远程
